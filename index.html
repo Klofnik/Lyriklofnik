@@ -2416,9 +2416,7 @@ Redirect URI: ${REDIRECT_URI}`);
     }
 
     function parseLrcToWordTimings(lrcText) {
-      const lines = lrcText.split(/
-?
-/);
+      const lines = lrcText.split(/\r?\n/);
       const parsedLines = [];
       const timeRegex = /^\[(\d{2,3}):(\d{2})(?:[.:](\d{2,3}))?\](.*)$/;
 
