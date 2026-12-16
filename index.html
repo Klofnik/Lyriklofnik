@@ -509,7 +509,7 @@
     #track-info {
       font-size: 13px;
       color: #ccc;
-      max-width: 280px;
+      max-width: 340px;
       min-width: 0;
     }
 
@@ -827,9 +827,213 @@
       background: transparent;
       cursor: pointer;
     }
-  </style>
+  
+    /* Privacy Policy & Terms of Service Modal */
+    #legal-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(5, 5, 10, 0.88);
+      backdrop-filter: blur(10px);
+      user-select: text;
+    }
+
+    #legal-modal-backdrop.hidden {
+      display: none;
+    }
+
+    #legal-modal-box {
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: rgba(16, 16, 26, 0.96);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    #legal-modal-box h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .legal-modal-desc {
+      font-size: 13px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.74);
+      margin-bottom: 14px;
+    }
+
+    .legal-modal-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .legal-tab-btn {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.09);
+      color: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .legal-tab-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: none;
+    }
+
+    .legal-tab-btn.active {
+      background: #ffffff;
+      color: #090910;
+      border-color: #ffffff;
+    }
+
+    .legal-doc-panel {
+      display: none;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      max-height: 230px;
+      overflow-y: auto;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .legal-doc-panel.active {
+      display: block;
+    }
+
+    .legal-doc-panel h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .legal-doc-panel p {
+      margin-bottom: 8px;
+    }
+
+    .legal-doc-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .legal-agree-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #ffffff;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+
+    .legal-agree-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #1db954;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .legal-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    #legal-continue-btn {
+      background: #1db954;
+      color: #000000;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+    }
+
+    #legal-continue-btn:hover:not(:disabled) {
+      background: #1ed760;
+      transform: scale(1.02);
+    }
+
+    #legal-continue-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+</style>
 </head>
 <body class="mode-desktop">
+  <div id="legal-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
+    <div id="legal-modal-box">
+      <h2 id="legal-modal-title">Privacy Policy &amp; Terms of Service</h2>
+      <p class="legal-modal-desc">
+        Before using Lyriklofnik, please review and accept the Privacy Policy and Terms of Service.
+      </p>
+
+      <div class="legal-modal-tabs" role="tablist">
+        <button type="button" class="legal-tab-btn active" data-legal-tab="privacy" role="tab" aria-selected="true">
+          Privacy Policy
+        </button>
+        <button type="button" class="legal-tab-btn" data-legal-tab="terms" role="tab" aria-selected="false">
+          Terms of Service
+        </button>
+      </div>
+
+      <div id="legal-panel-privacy" class="legal-doc-panel active" role="tabpanel">
+        <h3>Privacy Policy</h3>
+        <p>
+          Lyriklofnik runs in your browser and connects to the Spotify Web API using PKCE authorization when you choose to sign in.
+          Access tokens, refresh tokens, display preferences, translation history, and background settings are stored locally in your browser storage (such as localStorage).
+        </p>
+        <p>
+          Synchronized lyrics and optional lyric translations are requested from third-party lyric and translation services based on the currently playing track metadata. Local video files or folders you select stay in your browser session and are not uploaded to a server.
+        </p>
+      </div>
+
+      <div id="legal-panel-terms" class="legal-doc-panel" role="tabpanel">
+        <h3>Terms of Service</h3>
+        <p>
+          By using Lyriklofnik, you agree to use the application in compliance with applicable laws and Spotify platform terms.
+          Playback controls and account features may require a supported Spotify account or app permissions.
+        </p>
+        <p>
+          Lyriklofnik is provided "as is" without warranties of uninterrupted availability, lyric accuracy, or third-party media playback compatibility.
+        </p>
+      </div>
+
+      <label class="legal-agree-label">
+        <input type="checkbox" id="legal-agree-checkbox" />
+        <span>I agree to the Privacy Policy and Terms of Service</span>
+      </label>
+
+      <div class="legal-modal-actions">
+        <button type="button" id="legal-continue-btn" disabled>Continue</button>
+      </div>
+    </div>
+  </div>
+
+
   <div id="bg-video-container">
     <img id="bg-cover" alt="" aria-hidden="true" />
     <video id="bg-video" autoplay loop muted playsinline></video>
@@ -864,6 +1068,7 @@
       <button id="prev-btn" class="ctrl-btn" type="button" title="Restart (<3s) / Previous track">⏮</button>
       <button id="play-pause-btn" class="ctrl-btn" type="button" title="Play / Pause">⏸</button>
       <button id="next-btn" class="ctrl-btn" type="button" title="Next track">⏭</button>
+      <button id="logout-btn" class="ctrl-btn" type="button" title="Disconnect Spotify account">⏻</button>
     </div>
     <div id="track-info-wrapper">
       <img id="album-art" alt="Album cover" crossorigin="anonymous" />
@@ -1303,23 +1508,24 @@
       return result;
     }
 
-    function showAuthStatus(message) {
+    function showAuthStatus(message, subMessage = `URI: ${REDIRECT_URI}`) {
       if (trackTitleEl) trackTitleEl.textContent = message;
-      if (trackArtistEl) trackArtistEl.textContent = `URI: ${REDIRECT_URI}`;
+      if (trackArtistEl) {
+        delete trackArtistEl.dataset.baseArtist;
+        trackArtistEl.textContent = subMessage;
+      }
+      syncCollapsedTrackDisplay(message, subMessage, "");
     }
 
     function redirectToSpotifyAuth(e) {
       if (e && typeof e.preventDefault === "function") e.preventDefault();
       try {
         const verifier = generateRandomString(64);
+        const oauthState = generateRandomString(24);
         memoryVerifier = verifier;
-        const challenge = generateCodeChallengeSync(verifier);
-        try {
-          localStorage.setItem("spotify_verifier", verifier);
-        } catch (_) {}
-        try {
-          sessionStorage.setItem("spotify_verifier", verifier);
-        } catch (_) {}
+        try { localStorage.setItem("spotify_verifier", verifier); } catch (_) {}
+        try { sessionStorage.setItem("spotify_verifier", verifier); } catch (_) {}
+        try { localStorage.setItem("spotify_oauth_state", oauthState); } catch (_) {}
 
         const params = new URLSearchParams({
           client_id: CLIENT_ID,
@@ -1327,8 +1533,8 @@
           redirect_uri: REDIRECT_URI,
           scope: SCOPES,
           code_challenge_method: "S256",
-          code_challenge: challenge,
-          state: verifier,
+          code_challenge: generateCodeChallengeSync(verifier),
+          state: oauthState,
         });
 
         const authUrl = `https://accounts.spotify.com/authorize?${params.toString()}`;
@@ -1341,19 +1547,24 @@
     }
 
     async function exchangeCodeForToken(code, returnedState) {
+      let savedState = "";
+      try { savedState = localStorage.getItem("spotify_oauth_state") || ""; } catch (_) {}
+      if (savedState && returnedState && savedState !== returnedState) {
+        showAuthStatus("Security state mismatch", "Try connecting again");
+        window.history.replaceState({}, document.title, REDIRECT_URI);
+        return null;
+      }
+
       let verifier = "";
       try { verifier = localStorage.getItem("spotify_verifier") || ""; } catch (_) {}
       if (!verifier) {
         try { verifier = sessionStorage.getItem("spotify_verifier") || ""; } catch (_) {}
       }
-      if (!verifier && returnedState) {
-        verifier = returnedState;
-      }
       if (!verifier) {
         verifier = memoryVerifier;
       }
       if (!verifier) {
-        showAuthStatus("Missing login verification code");
+        showAuthStatus("Missing login verification code", "Try clicking Connect Spotify again");
         alert("Missing code_verifier in storage. Try clicking Connect Spotify again.");
         window.history.replaceState({}, document.title, REDIRECT_URI);
         return null;
@@ -1384,6 +1595,7 @@ Redirect URI: ${REDIRECT_URI}`);
 
         try { localStorage.removeItem("spotify_verifier"); } catch (_) {}
         try { sessionStorage.removeItem("spotify_verifier"); } catch (_) {}
+        try { localStorage.removeItem("spotify_oauth_state"); } catch (_) {}
         try { localStorage.setItem("spotify_token", data.access_token); } catch (_) {}
         if (data.refresh_token) {
           try { localStorage.setItem("spotify_refresh_token", data.refresh_token); } catch (_) {}
@@ -1391,7 +1603,7 @@ Redirect URI: ${REDIRECT_URI}`);
         window.history.replaceState({}, document.title, REDIRECT_URI);
         return data.access_token;
       } catch (err) {
-        showAuthStatus("Network error during login");
+        showAuthStatus("Network error during login", err.message);
         alert(`Network error while exchanging token: ${err.message}`);
         return null;
       }
@@ -2204,7 +2416,9 @@ Redirect URI: ${REDIRECT_URI}`);
     }
 
     function parseLrcToWordTimings(lrcText) {
-      const lines = lrcText.split(/\r?\n/);
+      const lines = lrcText.split(/
+?
+/);
       const parsedLines = [];
       const timeRegex = /^\[(\d{2,3}):(\d{2})(?:[.:](\d{2,3}))?\](.*)$/;
 
@@ -2787,6 +3001,7 @@ Redirect URI: ${REDIRECT_URI}`);
     const nextTrackEl = document.getElementById("next-track");
     const loginBtnEl = document.getElementById("login-btn");
     const playbackControlsEl = document.getElementById("playback-controls");
+    const logoutBtnEl = document.getElementById("logout-btn");
     const trackTitleEl = document.getElementById("track-title");
     const trackArtistEl = document.getElementById("track-artist");
 
@@ -3056,23 +3271,43 @@ Redirect URI: ${REDIRECT_URI}`);
       }
     }
 
-    async function handleUnauthorized() {
-      const refreshed = await refreshSpotifyToken();
-      if (refreshed) {
-        return true;
-      }
+    function clearStoredSpotifySession() {
       try { localStorage.removeItem("spotify_token"); } catch (_) {}
+      try { localStorage.removeItem("spotify_refresh_token"); } catch (_) {}
+      try { localStorage.removeItem("spotify_verifier"); } catch (_) {}
+      try { localStorage.removeItem("spotify_oauth_state"); } catch (_) {}
+      try { sessionStorage.removeItem("spotify_verifier"); } catch (_) {}
+      memoryVerifier = "";
       accessToken = null;
       currentTrackId = null;
+      currentTrackDurationMs = 0;
+      isPlaying = false;
+      updatePlayPauseButton();
       startFadeOutConstellation();
       if (albumArtEl) albumArtEl.style.display = "none";
       if (typeof setAlbumCoverUrl === "function") setAlbumCoverUrl("");
       if (nextTrackEl) nextTrackEl.style.display = "none";
       if (loginBtnEl) loginBtnEl.style.display = "inline-block";
       if (playbackControlsEl) playbackControlsEl.style.display = "none";
-      if (trackTitleEl) trackTitleEl.textContent = "Not connected";
-      if (trackArtistEl) trackArtistEl.textContent = `URI: ${REDIRECT_URI}`;
-      syncCollapsedTrackDisplay("Not connected", "Click Menu to connect", "");
+    }
+
+    function disconnectSpotify(statusMsg = "Not connected") {
+      clearStoredSpotifySession();
+      showAuthStatus(statusMsg, `URI: ${REDIRECT_URI}`);
+    }
+
+    safeOn(logoutBtnEl, "click", (e) => {
+      e.stopPropagation();
+      disconnectSpotify("Disconnected");
+      showGestureToast("Spotify disconnected");
+    });
+
+    async function handleUnauthorized() {
+      const refreshed = await refreshSpotifyToken();
+      if (refreshed) {
+        return true;
+      }
+      disconnectSpotify("Session expired — reconnect");
       return false;
     }
 
@@ -3093,6 +3328,10 @@ Redirect URI: ${REDIRECT_URI}`);
           if (ok) pollSpotifyPlayback();
           return;
         }
+        if (res.status === 403) {
+          updateNextTrackDisplay(null);
+          return;
+        }
         if (!res.ok) return;
 
         const queueData = await res.json();
@@ -3111,8 +3350,14 @@ Redirect URI: ${REDIRECT_URI}`);
           headers: { Authorization: `Bearer ${accessToken}` },
         });
 
+        if (res.status === 401) {
+          const ok = await handleUnauthorized();
+          if (ok) sendPlaybackCommand(endpoint, method);
+          return;
+        }
+
         if (res.status === 403) {
-          alert("Spotify requires a Spotify Premium account for playback controls.");
+          alert("Spotify requires a Spotify Premium account or allowlisted/approved app access for playback controls.");
           return;
         }
 
@@ -3145,7 +3390,32 @@ Redirect URI: ${REDIRECT_URI}`);
           return;
         }
 
-        if (res.status === 204 || !res.ok) return;
+        if (res.status === 403) {
+          isPlaying = false;
+          updatePlayPauseButton();
+          if (trackTitleEl) trackTitleEl.textContent = "Spotify access restricted (403)";
+          if (trackArtistEl) {
+            delete trackArtistEl.dataset.baseArtist;
+            trackArtistEl.textContent = "Account not allowlisted or app lacks extended quota";
+          }
+          syncCollapsedTrackDisplay("Access restricted (403)", "Not in Spotify allowlist");
+          return;
+        }
+
+        if (res.status === 204) {
+          isPlaying = false;
+          updatePlayPauseButton();
+          if (!currentTrackId) {
+            if (trackTitleEl) trackTitleEl.textContent = "No active Spotify playback";
+            if (trackArtistEl && !trackArtistEl.dataset.baseArtist) {
+              trackArtistEl.textContent = "Start playing a track on Spotify";
+            }
+            syncCollapsedTrackDisplay("No active playback", "Play a song on Spotify");
+          }
+          return;
+        }
+
+        if (!res.ok) return;
 
         const data = await res.json();
         if (!data || !data.item) return;
@@ -3185,7 +3455,7 @@ Redirect URI: ${REDIRECT_URI}`);
           if (trackTitleEl) trackTitleEl.textContent = title;
           if (trackArtistEl) {
             trackArtistEl.dataset.baseArtist = artist;
-            trackArtistEl.textContent = artist;
+            updateOffsetUi();
           }
           syncCollapsedTrackDisplay(title, artist);
           updateAlbumArt(data.item);
@@ -3204,6 +3474,9 @@ Redirect URI: ${REDIRECT_URI}`);
         }
       } catch (e) {
         console.error("Spotify poll error:", e);
+        if (trackArtistEl && !trackArtistEl.dataset.baseArtist) {
+          trackArtistEl.textContent = "Network error while reading Spotify playback";
+        }
       } finally {
         isPollingPlayback = false;
       }
@@ -5181,7 +5454,11 @@ Redirect URI: ${REDIRECT_URI}`);
         }
         idleTimerId = setTimeout(() => {
           const anyMenuOpen = Boolean(document.querySelector(".popup-menu.open"));
-          if (!anyMenuOpen) {
+          const legalModalOpen = Boolean(
+            document.getElementById("legal-modal-backdrop") &&
+            !document.getElementById("legal-modal-backdrop").classList.contains("hidden")
+          );
+          if (!anyMenuOpen && !legalModalOpen) {
             document.body.classList.add("cursor-idle");
           } else {
             markCursorActive();
@@ -5224,6 +5501,70 @@ Redirect URI: ${REDIRECT_URI}`);
         setInterval(pollSpotifyPlayback, 1500);
         setInterval(pollUpcomingTrack, 6000);
       }
+    })();
+
+      (function setupLegalModalOnOpen() {
+      const LEGAL_STORAGE_KEY = "lyriklofnik_legal_accepted_v1";
+      const backdrop = document.getElementById("legal-modal-backdrop");
+      const checkbox = document.getElementById("legal-agree-checkbox");
+      const continueBtn = document.getElementById("legal-continue-btn");
+      const tabButtons = Array.from(document.querySelectorAll(".legal-tab-btn"));
+      const panels = {
+        privacy: document.getElementById("legal-panel-privacy"),
+        terms: document.getElementById("legal-panel-terms"),
+      };
+
+      if (!backdrop || !checkbox || !continueBtn) return;
+
+      // Comment out the next block if you want the modal to appear on EVERY page load:
+      try {
+        if (localStorage.getItem(LEGAL_STORAGE_KEY) === "true") {
+          backdrop.classList.add("hidden");
+          return;
+        }
+      } catch (_) {}
+
+      document.body.classList.remove("cursor-idle");
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const target = btn.getAttribute("data-legal-tab");
+          tabButtons.forEach((b) => {
+            const isActive = b === btn;
+            b.classList.toggle("active", isActive);
+            b.setAttribute("aria-selected", isActive ? "true" : "false");
+          });
+          Object.keys(panels).forEach((key) => {
+            if (panels[key]) {
+              panels[key].classList.toggle("active", key === target);
+            }
+          });
+        });
+      });
+
+      checkbox.addEventListener("change", () => {
+        continueBtn.disabled = !checkbox.checked;
+      });
+
+      continueBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!checkbox.checked) return;
+        try {
+          localStorage.setItem(LEGAL_STORAGE_KEY, "true");
+        } catch (_) {}
+        backdrop.classList.add("hidden");
+      });
+
+      backdrop.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+      });
+      backdrop.addEventListener("pointerup", (e) => {
+        e.stopPropagation();
+      });
+      backdrop.addEventListener("click", (e) => {
+        e.stopPropagation();
+      });
     })();
   </script>
 </body>
